@@ -9,6 +9,12 @@ Part of a three-repo project: [eks-terraform-infra](https://github.com/workytip/
 | `app1/`, `app2/` | Express server on port 3000 and a Dockerfile (`node:14-alpine`) |
 | `Jenkinsfile` | Builds both images with Kaniko, pushes them to Docker Hub (`workytip/node-app1`, `workytip/node-app2`) and rolls them out on EKS |
 
+## Build on EKS
+
+Jenkins reads the `Jenkinsfile` from this repo, starts a build pod with Kaniko and kubectl containers, builds and pushes both images, then rolls them out:
+
+![Jenkins build](docs/jenkins-build.png)
+
 ## Run locally
 
 ```bash
